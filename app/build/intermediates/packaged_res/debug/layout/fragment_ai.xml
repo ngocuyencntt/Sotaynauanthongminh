@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?attr/colorSurface">
+
+    <!-- Header giống Gemini -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="12dp"
+        android:background="?attr/colorSurface"
+        android:elevation="4dp">
+
+        <!-- Logo + Tên -->
+        <ImageView
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@drawable/ic_robot"
+            app:tint="#E8541A"
+            android:layout_marginEnd="8dp"/>
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Đầu bếp AI · Tan"
+            android:textStyle="bold"
+            android:textSize="17sp"
+            android:textColor="?attr/colorOnSurface"/>
+
+        <!-- Nút Tạo mới -->
+        <ImageButton
+            android:id="@+id/btn_new_chat"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_input_add"
+            app:tint="#E8541A"
+            android:contentDescription="Tạo mới"/>
+
+        <!-- Nút Lịch sử -->
+        <ImageButton
+            android:id="@+id/btn_history"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_history"
+            app:tint="#888888"
+            android:contentDescription="Lịch sử"/>
+
+        <!-- Nút Xóa lịch sử -->
+        <ImageButton
+            android:id="@+id/btn_clear_chat"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_delete"
+            app:tint="#888888"
+            android:contentDescription="Xóa lịch sử"/>
+    </LinearLayout>
+
+    <!-- Danh sách chat -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rcv_chat"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingHorizontal="8dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:clipToPadding="false"/>
+
+    <!-- Thanh nhập -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="8dp"
+        android:background="?attr/colorSurface"
+        android:elevation="8dp">
+
+        <EditText
+            android:id="@+id/et_message"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:hint="Hỏi về món ăn, nguyên liệu..."
+            android:background="@drawable/bg_edittext_rounded"
+            android:padding="12dp"
+            android:maxLines="4"
+            android:inputType="textMultiLine"
+            android:textSize="14sp"
+            android:layout_marginEnd="8dp"/>
+
+        <ImageButton
+            android:id="@+id/btn_send"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@android:drawable/ic_menu_send"
+            android:background="@drawable/bg_emoji_saved"
+            app:tint="#E8541A"
+            android:contentDescription="Gửi"/>
+    </LinearLayout>
+</LinearLayout>

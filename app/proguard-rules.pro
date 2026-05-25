@@ -1,0 +1,2 @@
+-keep class com.tan.cookbook.models.** { *; }
+-keep class com.tan.cookbook.database.** { *; }
